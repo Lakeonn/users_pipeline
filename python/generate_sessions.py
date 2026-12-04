@@ -4,14 +4,14 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
-# Load users from API extract
-users = pd.read_csv("users.csv")
+# JSONPlaceholder has 10 stable users
+USER_IDS = list(range(1, 11))
 
 rows = []
 
 for _ in range(1000):  # Daily session volume
 
-    user_id = random.choice(users["id"].tolist())
+    user_id = random.choice(USER_IDS)
 
     start = datetime.now() - timedelta(
         minutes=random.randint(0, 1440)
@@ -30,17 +30,14 @@ for _ in range(1000):  # Daily session volume
         "load_date": datetime.now().date()
     })
 
-# Create DataFrame
 df = pd.DataFrame(rows)
 
-# Create daily filename
 file_date = datetime.now().strftime("%Y%m%d")
 
 output = Path(
-    f"user_sessions_{file_date}.csv"
+    rf"C:\Users\letov\Projects\datasets\users\sessions\user_sessions_{file_date}.csv"
 )
 
-# Save file
 df.to_csv(output, index=False)
 
 print(f"Generated {len(df)} sessions")
