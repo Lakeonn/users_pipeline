@@ -1,0 +1,43 @@
+USE ROLE ACCOUNTADMIN; 
+
+USE WAREHOUSE ETL_WH; 
+
+--USE DATABASE DEV;
+
+USE SCHEMA BRONZE; 
+
+
+ALTER SESSION SET TIMEZONE = 'America/Toronto';
+
+BEGIN;
+
+    DELETE
+    FROM BRONZE.RAW_API_USERS
+    WHERE LOAD_DATE = CURRENT_DATE();
+    
+    INSERT INTO BRONZE.RAW_API_USERS (
+        ID,
+        NAME,
+        USERNAME,
+        EMAIL,
+        ADDRESS,
+        PHONE,
+        WEBSITE,
+        COMPANY,
+        LOAD_DATE,
+        LOAD_TIMESTAMP
+    )
+    SELECT
+        ID,
+        NAME,
+        USERNAME,
+        EMAIL,
+        ADDRESS,
+        PHONE,
+        WEBSITE,
+        COMPANY,
+        CURRENT_DATE(),
+        CURRENT_TIMESTAMP()
+    FROM STAGING.API_USERS;
+
+COMMIT;
