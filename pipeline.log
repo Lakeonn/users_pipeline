@@ -1,0 +1,355 @@
+2026-12-03 23:04:54,791 - INFO - Pipeline started
+2026-12-03 23:04:55,139 - INFO - Retrieved 10 records
+2026-12-03 23:04:55,139 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:04:55,139 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:04:55,139 - INFO - Starting Snowflake login process
+2026-12-03 23:04:55,155 - INFO - Making Snowflake login request login_url=https://MSENNBS-FA96323.snowflakecomputing.com/session/v1/login-request
+2026-12-03 23:04:55,155 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-03 23:04:55,918 - INFO - Snowflake login completed successfully session_id=16066195493 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-03 23:04:55,984 - INFO - Executing sync query request_id=f6ad23e7-bdd7-4682-94e1-7f326de19cb6
+2026-12-03 23:04:55,984 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:04:56,875 - INFO - Executing sync query request_id=05b25c45-0904-4f0d-9273-64aecd55c828
+2026-12-03 23:04:56,875 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:04:57,323 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:04:57,354 - INFO - outbound HTTP call method=PUT path=zmk9desfcb1stg.blob.core.windows.net/stageszz0aaa29c6-d511-4dd8-aad2-9cf666f46fb9/file0.txt attempt=1
+2026-12-03 23:04:57,563 - INFO - HTTP response status=201
+2026-12-03 23:04:57,573 - INFO - Executing sync query request_id=d0183db7-7c9d-401e-ab5d-9020f7b8d575
+2026-12-03 23:04:57,573 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:04:57,709 - INFO - Closing connection
+2026-12-03 23:04:57,709 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-03 23:04:57,797 - INFO - Initiating session logout
+2026-12-03 23:04:57,797 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-03 23:04:57,863 - INFO - Session logout completed successfully
+2026-12-03 23:04:57,863 - INFO - Logout completed successfully
+2026-12-03 23:04:57,879 - INFO - Connection closed successfully
+2026-12-03 23:04:57,879 - ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 224, in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 477, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 205, in sync_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 221, in execute
+    return self._execute(
+           ^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 266, in _execute
+    response = self._execute_query(stmt_handle, bindings)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 406, in _execute_query
+    return core_driver.statement_execute_query(stmt_handle=stmt_handle, bindings=bindings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\api_client\client_api.py", line 542, in statement_execute_query
+    return self.client.statement_execute_query(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 1038, in statement_execute_query
+    self._raise_error(ProtoApplicationException(error))
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 354, in _raise_error
+    raise self._error_handler(exc) from None
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=d0183db7-7c9d-401e-ab5d-9020f7b8d575, sfqid=01c8d654-0003-5d6f-0000-0003bd9e41b1)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 126, in write_pandas
+    return WritePandasOperation(cfg).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 524, in execute
+    copy_results = self._copy_into(cursor, stage_location, target_location, column_type_map)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 657, in _copy_into
+    return cursor.execute(**self._build_copy_into_sql(stage_location, target_location, column_type_map)).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 228, in wrapper
+    route_exception(
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 190, in hand_to_other_handler
+    cursor.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=d0183db7-7c9d-401e-ab5d-9020f7b8d575, sfqid=01c8d654-0003-5d6f-0000-0003bd9e41b1)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 96, in main
+    load_users(df)
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 72, in load_users
+    success, nchunks, nrows, _ = write_pandas(
+                                 ^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_common\extras.py", line 103, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 486, in free_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 128, in write_pandas
+    route_exception(conn, None, exc)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 193, in hand_to_other_handler
+    connection.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=d0183db7-7c9d-401e-ab5d-9020f7b8d575, sfqid=01c8d654-0003-5d6f-0000-0003bd9e41b1)
+2026-12-03 23:15:03,448 - INFO - Pipeline started
+2026-12-03 23:15:03,772 - INFO - Retrieved 10 records
+2026-12-03 23:15:03,783 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:15:03,783 - INFO - Starting Snowflake login process
+2026-12-03 23:15:03,783 - INFO - Making Snowflake login request login_url=https://MSENNBS-FA96323.snowflakecomputing.com/session/v1/login-request
+2026-12-03 23:15:03,783 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-03 23:15:03,786 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:15:04,497 - INFO - Snowflake login completed successfully session_id=16066175041 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-03 23:15:04,527 - INFO - Executing sync query request_id=0ce6aa13-d773-45e3-ab55-bda69441c352
+2026-12-03 23:15:04,527 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:04,794 - INFO - Executing sync query request_id=0f045406-1c3d-4d61-bbaf-6297b5d230bc
+2026-12-03 23:15:04,794 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:04,970 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:15:04,990 - INFO - outbound HTTP call method=PUT path=zmk9desfcb1stg.blob.core.windows.net/stageszza08fd869-ac3f-4b7c-9695-eb7424836ba1/file0.txt attempt=1
+2026-12-03 23:15:05,241 - INFO - HTTP response status=201
+2026-12-03 23:15:05,241 - INFO - Executing sync query request_id=fa0df5eb-78f1-4514-9ac0-d9400e69d182
+2026-12-03 23:15:05,241 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:05,342 - INFO - Closing connection
+2026-12-03 23:15:05,342 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-03 23:15:05,379 - INFO - Initiating session logout
+2026-12-03 23:15:05,379 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-03 23:15:05,430 - INFO - Session logout completed successfully
+2026-12-03 23:15:05,430 - INFO - Logout completed successfully
+2026-12-03 23:15:05,430 - INFO - Connection closed successfully
+2026-12-03 23:15:05,430 - ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 224, in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 477, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 205, in sync_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 221, in execute
+    return self._execute(
+           ^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 266, in _execute
+    response = self._execute_query(stmt_handle, bindings)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 406, in _execute_query
+    return core_driver.statement_execute_query(stmt_handle=stmt_handle, bindings=bindings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\api_client\client_api.py", line 542, in statement_execute_query
+    return self.client.statement_execute_query(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 1038, in statement_execute_query
+    self._raise_error(ProtoApplicationException(error))
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 354, in _raise_error
+    raise self._error_handler(exc) from None
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=fa0df5eb-78f1-4514-9ac0-d9400e69d182, sfqid=01c8d65f-0003-5d6c-0000-0003bd9ed269)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 126, in write_pandas
+    return WritePandasOperation(cfg).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 524, in execute
+    copy_results = self._copy_into(cursor, stage_location, target_location, column_type_map)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 657, in _copy_into
+    return cursor.execute(**self._build_copy_into_sql(stage_location, target_location, column_type_map)).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 228, in wrapper
+    route_exception(
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 190, in hand_to_other_handler
+    cursor.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=fa0df5eb-78f1-4514-9ac0-d9400e69d182, sfqid=01c8d65f-0003-5d6c-0000-0003bd9ed269)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 96, in main
+    load_users(df)
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 72, in load_users
+    success, nchunks, nrows, _ = write_pandas(
+                                 ^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_common\extras.py", line 103, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 486, in free_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 128, in write_pandas
+    route_exception(conn, None, exc)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 193, in hand_to_other_handler
+    connection.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 001757 (42601): SQL compilation error:
+Table '"api_users"' does not exist (request_id=fa0df5eb-78f1-4514-9ac0-d9400e69d182, sfqid=01c8d65f-0003-5d6c-0000-0003bd9ed269)
+2026-12-03 23:15:43,607 - INFO - Pipeline started
+2026-12-03 23:15:43,958 - INFO - Retrieved 10 records
+2026-12-03 23:15:43,970 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:15:43,970 - INFO - Starting Snowflake login process
+2026-12-03 23:15:43,970 - INFO - Making Snowflake login request login_url=https://MSENNBS-FA96323.snowflakecomputing.com/session/v1/login-request
+2026-12-03 23:15:43,970 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-03 23:15:43,970 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:15:44,627 - INFO - Snowflake login completed successfully session_id=16066191389 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-03 23:15:44,661 - INFO - Executing sync query request_id=70c54f6e-8264-40f7-b122-9f966a9f0b22
+2026-12-03 23:15:44,661 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:44,933 - INFO - Executing sync query request_id=074b88cd-1db0-407c-b5d8-42a96b5b59cc
+2026-12-03 23:15:44,933 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:45,100 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:15:45,122 - INFO - outbound HTTP call method=PUT path=zmk9desfcb1stg.blob.core.windows.net/stageszze9f1a413-946b-475b-a76e-36e2f294c6e6/file0.txt attempt=1
+2026-12-03 23:15:45,294 - INFO - HTTP response status=201
+2026-12-03 23:15:45,304 - INFO - Executing sync query request_id=47be8241-f0d0-4a16-87f0-fd552f986417
+2026-12-03 23:15:45,304 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:15:45,409 - INFO - Closing connection
+2026-12-03 23:15:45,409 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-03 23:15:45,444 - INFO - Initiating session logout
+2026-12-03 23:15:45,444 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-03 23:15:45,491 - INFO - Session logout completed successfully
+2026-12-03 23:15:45,491 - INFO - Logout completed successfully
+2026-12-03 23:15:45,491 - INFO - Connection closed successfully
+2026-12-03 23:15:45,501 - ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 224, in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 477, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 205, in sync_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 221, in execute
+    return self._execute(
+           ^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 266, in _execute
+    response = self._execute_query(stmt_handle, bindings)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\cursor\_base.py", line 406, in _execute_query
+    return core_driver.statement_execute_query(stmt_handle=stmt_handle, bindings=bindings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\api_client\client_api.py", line 542, in statement_execute_query
+    return self.client.statement_execute_query(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 1038, in statement_execute_query
+    self._raise_error(ProtoApplicationException(error))
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 354, in _raise_error
+    raise self._error_handler(exc) from None
+snowflake.connector.errors.ProgrammingError: 000904 (42000): SQL compilation error: error line 1 at position 25
+invalid identifier '"id"' (request_id=47be8241-f0d0-4a16-87f0-fd552f986417, sfqid=01c8d65f-0003-5d73-0000-0003bd9e5245)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 126, in write_pandas
+    return WritePandasOperation(cfg).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 524, in execute
+    copy_results = self._copy_into(cursor, stage_location, target_location, column_type_map)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\write_pandas_operation.py", line 657, in _copy_into
+    return cursor.execute(**self._build_copy_into_sql(stage_location, target_location, column_type_map)).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 228, in wrapper
+    route_exception(
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 190, in hand_to_other_handler
+    cursor.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 000904 (42000): SQL compilation error: error line 1 at position 25
+invalid identifier '"id"' (request_id=47be8241-f0d0-4a16-87f0-fd552f986417, sfqid=01c8d65f-0003-5d73-0000-0003bd9e5245)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 96, in main
+    load_users(df)
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 72, in load_users
+    success, nchunks, nrows, _ = write_pandas(
+                                 ^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_common\extras.py", line 103, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 486, in free_wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\pandas_tools.py", line 128, in write_pandas
+    route_exception(conn, None, exc)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\errorhandler.py", line 99, in route_exception
+    Error.hand_to_other_handler(connection, cursor, type(exc), error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 193, in hand_to_other_handler
+    connection.errorhandler(connection, cursor, error_class, error_value)
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\errors.py", line 237, in default_errorhandler
+    raise new_exc
+snowflake.connector.errors.ProgrammingError: 000904 (42000): SQL compilation error: error line 1 at position 25
+invalid identifier '"id"' (request_id=47be8241-f0d0-4a16-87f0-fd552f986417, sfqid=01c8d65f-0003-5d73-0000-0003bd9e5245)
+2026-12-03 23:21:27,411 - INFO - Pipeline started
+2026-12-03 23:21:28,041 - INFO - Retrieved 10 records
+2026-12-03 23:21:28,059 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:21:28,059 - INFO - Starting Snowflake login process
+2026-12-03 23:21:28,059 - INFO - Making Snowflake login request login_url=https://MSENNBS-FA96323.snowflakecomputing.com/session/v1/login-request
+2026-12-03 23:21:28,059 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-03 23:21:28,059 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:21:28,701 - INFO - Snowflake login completed successfully session_id=16066175045 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-03 23:21:28,740 - INFO - Executing sync query request_id=6a15a0a5-183c-4661-a3bc-877d05bf0d1f
+2026-12-03 23:21:28,740 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:21:29,407 - INFO - Executing sync query request_id=369c7f26-fd83-4750-92db-7ca49b0fbc97
+2026-12-03 23:21:29,407 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:21:29,584 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:21:29,645 - INFO - outbound HTTP call method=PUT path=zmk9desfcb1stg.blob.core.windows.net/stageszz35d0449f-81ea-4b67-8330-6deeb0b2a119/file0.txt attempt=1
+2026-12-03 23:21:29,816 - INFO - HTTP response status=201
+2026-12-03 23:21:29,835 - INFO - Executing sync query request_id=c86f2c66-f10c-4ef9-ad36-3488deeaa05e
+2026-12-03 23:21:29,835 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:21:32,410 - INFO - Closing connection
+2026-12-03 23:21:32,410 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-03 23:21:32,453 - INFO - Initiating session logout
+2026-12-03 23:21:32,453 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-03 23:21:32,513 - INFO - Session logout completed successfully
+2026-12-03 23:21:32,513 - INFO - Logout completed successfully
+2026-12-03 23:21:32,515 - INFO - Connection closed successfully
+2026-12-03 23:21:32,515 - INFO - Pipeline completed
+2026-12-03 23:34:34,349 - INFO - Pipeline started
+2026-12-03 23:34:34,975 - INFO - Retrieved 10 records
+2026-12-03 23:34:34,995 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:34:34,995 - INFO - Starting Snowflake login process
+2026-12-03 23:34:34,995 - INFO - Making Snowflake login request login_url=https://MSENNBS-FA96323.snowflakecomputing.com/session/v1/login-request
+2026-12-03 23:34:34,995 - INFO - outbound HTTP call method=POST path=/session/v1/login-request attempt=1
+2026-12-03 23:34:34,995 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:34:35,681 - INFO - Snowflake login completed successfully session_id=16066166825 session_validity_secs=3599 master_validity_secs=14399 session_params_count=52 server_version=10.43.102
+2026-12-03 23:34:35,718 - INFO - Executing sync query request_id=5db011b0-c625-407a-95a9-f1d69657b0be
+2026-12-03 23:34:35,718 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:34:35,928 - INFO - Executing sync query request_id=504c0dc3-3a64-4d23-aa8e-c5c0a2edcc5e
+2026-12-03 23:34:35,928 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:34:36,165 - INFO - Executing sync query request_id=c7dfd888-6ea2-42a1-a0a3-3b76bd644276
+2026-12-03 23:34:36,165 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:34:36,351 - WARNING - Proxy configuration: using environment variable proxy settings
+2026-12-03 23:34:36,409 - INFO - outbound HTTP call method=PUT path=zmk9desfcb1stg.blob.core.windows.net/stageszz694afd4e-aef9-41a4-b8cc-146a3b84215a/file0.txt attempt=1
+2026-12-03 23:34:36,846 - INFO - HTTP response status=201
+2026-12-03 23:34:36,850 - INFO - Executing sync query request_id=44cbd669-ae7a-4a28-ac82-4a3b3455d3f5
+2026-12-03 23:34:36,850 - INFO - outbound HTTP call method=POST path=/queries/v1/query-request attempt=1
+2026-12-03 23:34:39,327 - INFO - Closing connection
+2026-12-03 23:34:39,327 - INFO - Sending logout: auto-detection found no running async queries
+2026-12-03 23:34:39,359 - INFO - Initiating session logout
+2026-12-03 23:34:39,359 - INFO - outbound HTTP call method=POST path=/session attempt=1
+2026-12-03 23:34:39,407 - INFO - Session logout completed successfully
+2026-12-03 23:34:39,407 - INFO - Logout completed successfully
+2026-12-03 23:34:39,407 - INFO - Connection closed successfully
+2026-12-03 23:34:39,413 - INFO - Pipeline completed

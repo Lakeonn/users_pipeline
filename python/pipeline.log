@@ -1,0 +1,66 @@
+2026-12-03 22:56:25,160 - INFO - Pipeline started
+2026-12-03 22:56:25,894 - INFO - Retrieved 10 records
+2026-12-03 22:56:26,037 - ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 96, in main
+    load_users(df)
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 68, in load_users
+    conn = get_snowflake_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 57, in get_snowflake_connection
+    return connect(
+           ^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\__init__.py", line 100, in connect
+    return Connection(**conn_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 459, in wrapper
+    result = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 164, in __init__
+    self._connect()
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 177, in _connect
+    self._initialize_core_connection()
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 200, in _initialize_core_connection
+    core_driver.connection_init(
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\api_client\client_api.py", line 363, in connection_init
+    return self.client.connection_init(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 478, in connection_init
+    self._raise_error(ProtoApplicationException(error))
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 354, in _raise_error
+    raise self._error_handler(exc) from None
+snowflake.connector.errors.ProgrammingError: 000007: Configuration error: Configuration validation failed (4 issue(s)): account: Missing required parameter 'account'; user: Missing required parameter 'user'; password: Missing required parameter 'password' for password authentication; host: Missing required parameter 'host' (or 'server_url')
+2026-12-03 22:56:26,083 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
+2026-12-03 23:00:03,749 - INFO - Pipeline started
+2026-12-03 23:00:04,149 - INFO - Retrieved 10 records
+2026-12-03 23:00:04,163 - ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 96, in main
+    load_users(df)
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 68, in load_users
+    conn = get_snowflake_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\analytics_engineering_project_1\python\users_api_extraction.py", line 57, in get_snowflake_connection
+    return connect(
+           ^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\__init__.py", line 100, in connect
+    return Connection(**conn_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\decorators.py", line 459, in wrapper
+    result = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 164, in __init__
+    self._connect()
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 177, in _connect
+    self._initialize_core_connection()
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\connection\_connection.py", line 200, in _initialize_core_connection
+    core_driver.connection_init(
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\api_client\client_api.py", line 363, in connection_init
+    return self.client.connection_init(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 478, in connection_init
+    self._raise_error(ProtoApplicationException(error))
+  File "C:\Users\letov\Projects\venvs\users_project\Lib\site-packages\snowflake\connector\_internal\protobuf_gen\database_driver_v1_services.py", line 354, in _raise_error
+    raise self._error_handler(exc) from None
+snowflake.connector.errors.ProgrammingError: 251007: Configuration error: Configuration validation failed (1 issue(s)): account: Invalid character ' ' in account identifier ' MSENNBS-FA96323'. Account identifiers may only contain letters, digits, '.', '-', and '_'.
+2026-12-03 23:00:04,163 - INFO - outbound HTTP call method=PUT host=169.254.169.254 path=/latest/api/token
