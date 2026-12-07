@@ -10,6 +10,9 @@ SELECT
     ACTIVITY_ID, 
     SESSION_ID, 
     USER_ID, 
+    TO_NUMBER(
+        TO_CHAR(EVENT_TIMESTAMP, 'YYYYMMDD')
+    ) AS DATE_KEY,
     EVENT_TIMESTAMP,
     {{ dbt_utils.generate_surrogate_key(['EVENT_TYPE']) }} as EVENT_TYPE_KEY,
     {{ dbt_utils.generate_surrogate_key(['PAGE_NAME']) }} as PAGE_NAME_KEY, 
