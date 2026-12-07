@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: silver_api_users_data
+    description: Cleaned and enriched HR employee records.
+    columns:
+      - name: ID
+        description: Primary key of the users table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: NAME
+        description: Name of user. 
+        data_tests:
+          - not_null
+
+      - name: USERNAME
+        description: Users' user name. 
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EMAIL
+        description: User's email address. 
+        data_tests:
+          - unique
+          - not_null
+
+  - name: silver__current_state_user_preference_data
+    description: Contains cleaned user preference information and settings.
+    columns:
+      - name: USER_ID
+        description: Primary key of the preferences table.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('silver_api_users_data')
+              field: ID
+
+      - name: EMAIL_NOTIFICATIONS
+        description: Contain TRUE or FALSE for email notifications opt-in. 
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['TRUE', 'FALSE']
+
+  - name: silver_historical_user_session_data
+    description: Contains session records generated for users.
+    columns:
+      - name: SESSION_ID
+        description: Primary key of the sessions table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: USER_ID
+        description: Foreign key of the sessions table.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('silver_api_users_data')
+              field: ID
+
+  - name: silver_historical_user_activity_data
+    description: Contains activity records generated for users.
+    columns:
+      - name: ACTIVITY_ID
+        description: Primary key of the activity table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: USER_ID
+        description: Foreign key of the activity table.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('silver_api_users_data')
+              field: ID
+
+      - name: SESSION_ID
+        description: Foreign key of the activity table.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('silver_historical_user_session_data')
+              field: SESSION_ID
+

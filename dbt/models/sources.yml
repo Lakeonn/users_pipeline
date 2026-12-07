@@ -1,0 +1,95 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ target.database }}"
+    schema: BRONZE
+
+    description: >
+      Contains raw data loaded into the Bronze layer from source APIs
+      and generated user datasets.
+
+    tables:
+      - name: RAW_API_USERS
+
+        description: >
+          Contains user profile information loaded from the source API.
+
+        columns:
+          - name: ID
+            description: Primary key of the users table.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: NAME
+            description: Name of user. 
+            data_tests:
+              - not_null
+
+          - name: USERNAME
+            description: Users' user name. 
+            data_tests:
+              - unique
+              - not_null
+
+          - name: EMAIL
+            description: User's email address. 
+            data_tests:
+              - unique
+              - not_null
+
+      - name: USER_PREFERENCES
+
+        description: >
+          Contains user preference information and settings.
+
+        columns:
+          - name: USER_ID
+            description: Primary key of the preferences table.
+            data_tests:
+              - unique
+              - not_null
+              - relationships:
+                  to: source('bronze', 'RAW_API_USERS')
+                  field: ID
+
+          - name: EMAIL_NOTIFICATIONS
+            description: Contain TRUE or FALSE for email notifications opt-in. 
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: ['TRUE', 'FALSE']
+
+      - name: USER_SESSIONS
+
+        description: >
+          Contains session records generated for users.
+
+        columns:
+          - name: SESSION_ID
+            description: Primary key of the sessions table.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: USER_ID
+            description: Foreign key of the sessions table.
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('bronze', 'RAW_API_USERS')
+                  field: ID
+
+      - name: USER_ACTIVITY
+
+        description: >
+          Contains activity events associated with user sessions.
+
+        columns:
+          - name: ACTIVITY_ID
+            description: Primary key of the activity table.
+
+            data_tests:
+              - unique
+              - not_null
