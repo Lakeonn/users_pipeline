@@ -41,15 +41,15 @@ jobs:
 
       - name: Install Packages
         run: |
-          dbt deps
+          dbt deps --profiles-dir .
 
       - name: Validate Connection
         run: |
-          dbt debug --target test
+          dbt debug --target test --profiles-dir .
 
       - name: Build TEST
         run: |
-          dbt build --target test
+          dbt build --target test --profiles-dir .
 
   build-prod:
 
@@ -87,12 +87,12 @@ jobs:
 
       - name: Install Packages
         run: |
-          dbt deps
+          dbt deps --profiles-dir .
 
       - name: Validate Connection
         run: |
-          dbt debug --target prod
+          dbt debug --target prod --profiles-dir .
 
       - name: Build PROD
         run: |
-          dbt build --target prod
+          dbt build --target prod --profiles-dir .

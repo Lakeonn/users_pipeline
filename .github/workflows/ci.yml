@@ -34,7 +34,6 @@ jobs:
 
       - name: Set Up Python
         uses: actions/setup-python@v5
-
         with:
           python-version: "3.11"
 
@@ -42,18 +41,25 @@ jobs:
         run: |
           pip install dbt-snowflake==1.12.0
 
+      - name: Show Files
+        run: |
+          pwd
+          ls -la
+          find .. -name profiles.yml
+          find .. -name dbt_project.yml
+
       - name: Install Packages
         run: |
-          dbt deps
+          dbt deps --profiles-dir .
 
       - name: Validate Connection
         run: |
-          dbt debug --target dev
+          dbt debug --target dev --profiles-dir .
 
       - name: Compile Project
         run: |
-          dbt compile --target dev
+          dbt compile --target dev --profiles-dir .
 
       - name: Build Project
         run: |
-          dbt build --target dev
+          dbt build --target dev --profiles-dir .

@@ -1,0 +1,54 @@
+practice_dbt_hr_data:
+  outputs:
+    dev:
+      database: DEV_001
+      driver: ODBC Driver 18 for SQL Server
+      port: 1433
+      schema: bronze
+      server: localhost
+      trust_cert: true
+      type: sqlserver
+      windows_login: true
+    prod:
+      database: PROD_001
+      driver: ODBC Driver 18 for SQL Server
+      port: 1433
+      schema: bronze
+      server: localhost
+      trust_cert: true
+      type: sqlserver
+      windows_login: true
+  target: dev
+dbt:
+  outputs:
+    dev:
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      database: DEV
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      schema: bronze
+      threads: 1
+      type: snowflake
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      warehouse: DBT_WH
+    test:
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      database: TEST
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      schema: bronze
+      threads: 1
+      type: snowflake
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      warehouse: DBT_WH
+    prod:
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      database: PROD
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      schema: bronze
+      threads: 1
+      type: snowflake
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      warehouse: DBT_WH
+  target: dev 
