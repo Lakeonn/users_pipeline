@@ -1,6 +1,6 @@
 SELECT
 
-    a.date_key,
+    a.DATE_KEY,
     d.full_date,
 
     COUNT(*) AS activity_count,
@@ -12,8 +12,8 @@ SELECT
 FROM {{ ref('fact_historical_user_activity') }} a
 
 INNER JOIN {{ ref('dim_date') }} d
-    ON a.date_key = d.date_key
+    ON a.DATE_KEY = d.date_key
 
 GROUP BY
-    a.date_key,
+    a.DATE_KEY,
     d.full_date
