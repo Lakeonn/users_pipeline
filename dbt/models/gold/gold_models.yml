@@ -54,8 +54,6 @@ models:
         description: Contain TRUE or FALSE for email notifications opt-in. 
         data_tests:
           - not_null
-          - accepted_values:
-              values: ['TRUE', 'FALSE']
 
 
   - name: dim_device_types

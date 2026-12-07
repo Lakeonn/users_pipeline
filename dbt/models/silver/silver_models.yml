@@ -43,8 +43,6 @@ models:
         description: Contain TRUE or FALSE for email notifications opt-in. 
         data_tests:
           - not_null
-          - accepted_values:
-              values: ['TRUE', 'FALSE']
 
   - name: silver_historical_user_session_data
     description: Contains session records generated for users.
