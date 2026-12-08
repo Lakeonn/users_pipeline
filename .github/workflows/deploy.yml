@@ -95,37 +95,37 @@ jobs:
 
       - name: Generate Users
         run: |
-            python python/users_api_extraction.py
+            python ../python/users_api_extraction.py
 
       - name: Generate user_preferences. 
         run: |
-            python python/user_preferences.py
+            python ../python/user_preferences.py
 
       - name: Generate Sessions
         run: |
-            python python/generate_sessions.py
+            python ../python/generate_sessions.py
 
       - name: Generate Activity
         run: |
-            python python/generate_activity.py
+            python ../python/generate_activity.py
 
       - name: Create Bronze Tables
         run: |
-            snow sql -f snowflake/bronze/00_create_api_users_table_staging.sql
-            snow sql -f snowflake/bronze/01_create_api_users_table_bronze.sql
-            snow sql -f snowflake/bronze/02_create_user_preferences_table_bronze.sql
-            snow sql -f snowflake/bronze/03_create_user_sessions_table_bronze.sql
-            snow sql -f snowflake/bronze/04_create_user_activity_table_bronze.sql
+            snow sql -f ../snowflake/bronze/00_create_api_users_table_staging.sql
+            snow sql -f ../snowflake/bronze/01_create_api_users_table_bronze.sql
+            snow sql -f ../snowflake/bronze/02_create_user_preferences_table_bronze.sql
+            snow sql -f ../snowflake/bronze/03_create_user_sessions_table_bronze.sql
+            snow sql -f ../snowflake/bronze/04_create_user_activity_table_bronze.sql
 
       - name: Load Bronze Tables
         run: |
-            snow sql -f snowflake/bronze/11_load_api_data_bronze.sql
-            snow sql -f snowflake/bronze/12_upload_preferences_to_stage_cli_bronze.sql
-            snow sql -f snowflake/bronze/13_load_user_preferences_data_bronze.sql
-            snow sql -f snowflake/bronze/14_upload_sessions_to_stage_cli_bronze.sql
-            snow sql -f snowflake/bronze/15_load_user_sessions_data_bronze.sql
-            snow sql -f snowflake/bronze/16_upload_activity_to_stage_cli_bronze.sql
-            snow sql -f snowflake/bronze/17_load_user_activity_data_bronze.sql
+            snow sql -f ../snowflake/bronze/11_load_api_data_bronze.sql
+            snow sql -f ../snowflake/bronze/12_upload_preferences_to_stage_cli_bronze.sql
+            snow sql -f ../snowflake/bronze/13_load_user_preferences_data_bronze.sql
+            snow sql -f ../snowflake/bronze/14_upload_sessions_to_stage_cli_bronze.sql
+            snow sql -f ../snowflake/bronze/15_load_user_sessions_data_bronze.sql
+            snow sql -f ../snowflake/bronze/16_upload_activity_to_stage_cli_bronze.sql
+            snow sql -f ../snowflake/bronze/17_load_user_activity_data_bronze.sql
             
       - name: Validate Connection
         run: |
