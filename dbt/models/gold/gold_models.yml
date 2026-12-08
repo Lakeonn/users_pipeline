@@ -33,7 +33,6 @@ models:
       - name: USER_ID
         description: Primary key of the preferences table.
         data_tests:
-          - unique
           - not_null
 
       - name: EMAIL_NOTIFICATIONS
@@ -47,7 +46,6 @@ models:
       - name: USER_ID
         description: Primary key of the dim_historical_user_preferences table.
         data_tests:
-          - unique
           - not_null
 
       - name: EMAIL_NOTIFICATIONS

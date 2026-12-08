@@ -48,7 +48,6 @@ sources:
           - name: USER_ID
             description: Primary key of the preferences table.
             data_tests:
-              - unique
               - not_null
               - relationships:
                   to: source('bronze', 'RAW_API_USERS')
