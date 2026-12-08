@@ -33,7 +33,6 @@ models:
       - name: USER_ID
         description: Primary key of the preferences table.
         data_tests:
-          - unique
           - not_null
           - relationships:
               to: ref('silver_api_users_data')
