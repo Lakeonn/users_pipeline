@@ -8,5 +8,5 @@ SELECT
     WEBSITE,
     COMPANY, 
     LOAD_DATE,  
-    LOAD_TIME
+    LOAD_TIMESTAMP
 FROM {{ source ('bronze', 'RAW_API_USERS')}}
