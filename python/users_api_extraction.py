@@ -1,3 +1,4 @@
+"""
 import os
 import pandas as pd
 import requests
@@ -119,11 +120,8 @@ def main():
         raise
 
 if __name__ == "__main__":
-    main()
-
-
-
-
+    main() 
+"""
 
 
 
