@@ -76,8 +76,8 @@ else:
     df.loc[idx, "theme"] = random.choice(themes)
     df.loc[idx, "email_notifications"] = random.choice([True, False])
     df.loc[idx, "marketing_opt_in"] = random.choice([True, False])
-    df.loc[idx, "last_updated"] = now_toronto.replace(tzinfo=None)
-    df.loc[idx, "load_date"] = now_toronto.date()
+    df.loc[idx, "last_updated"] = now_toronto.replace(tzinfo=None).isoformat(sep=" ")
+    df.loc[idx, "load_date"] = str(now_toronto.date())
 
     print(f"Updated user_id {change_user}")
 
