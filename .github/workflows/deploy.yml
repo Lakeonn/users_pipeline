@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 6 * * *'
+
 jobs:
 
   build-test:
@@ -81,6 +86,10 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Python Dependencies
+        run: |
+            pip install -r ../python/requirements.txt
+            
       - name: Install Snowflake CLI
         run: |
           pip install snowflake-cli-labs
