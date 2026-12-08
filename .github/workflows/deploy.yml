@@ -1,0 +1,98 @@
+name: Deploy dbt Project
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build-test:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./dbt
+
+    environment: TEST
+
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+      SNOWFLAKE_STAGING_SCHEMA: ${{ secrets.SNOWFLAKE_STAGING_SCHEMA }}
+      SNOWFLAKE_ETL_WAREHOUSE: ${{ secrets.SNOWFLAKE_ETL_WAREHOUSE }}
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: |
+          pip install dbt-snowflake==1.12.0
+
+      - name: Install Packages
+        run: |
+          dbt deps --profiles-dir .
+
+      - name: Validate Connection
+        run: |
+          dbt debug --target test --profiles-dir .
+
+      - name: Build TEST
+        run: |
+          dbt build --target test --profiles-dir .
+
+  build-prod:
+
+    needs: build-test
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./dbt
+
+    environment: PROD
+
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+      SNOWFLAKE_STAGING_SCHEMA: ${{ secrets.SNOWFLAKE_STAGING_SCHEMA }}
+      SNOWFLAKE_ETL_WAREHOUSE: ${{ secrets.SNOWFLAKE_ETL_WAREHOUSE }}
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: |
+          pip install dbt-snowflake==1.12.0
+
+      - name: Install Packages
+        run: |
+          dbt deps --profiles-dir .
+
+      - name: Validate Connection
+        run: |
+          dbt debug --target prod --profiles-dir .
+
+      - name: Build PROD
+        run: |
+          dbt build --target prod --profiles-dir .

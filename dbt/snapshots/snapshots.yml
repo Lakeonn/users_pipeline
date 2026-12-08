@@ -1,0 +1,19 @@
+version: 2
+
+snapshots:
+  - name: silver_snap_employee_movements
+    description: "Tracks historical department changes for employees."
+    columns:
+      - name: dbt_scd_id
+        tests:
+          - unique
+          - not_null
+      - name: employee_id
+        tests:
+          - not_null
+      - name: department
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['hr', 'sales', 'engineering', 'operations']

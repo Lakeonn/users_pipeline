@@ -1,0 +1,139 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: Cleaned and enriched HR employee records.
+    columns:
+      - name: ID
+        description: Primary key of the users table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: NAME
+        description: Name of user. 
+        data_tests:
+          - not_null
+
+      - name: USERNAME
+        description: Users' user name. 
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EMAIL
+        description: User's email address. 
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_current_user_preferences
+    description: Contains cleaned user preference information and settings.
+    columns:
+      - name: USER_ID
+        description: Primary key of the preferences table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EMAIL_NOTIFICATIONS
+        description: Contain TRUE or FALSE for email notifications opt-in. 
+        data_tests:
+          - not_null
+
+  - name: dim_historical_user_preferences
+    description: Contains cleaned dim_historical_user_preferences information and settings.
+    columns:
+      - name: USER_ID
+        description: Primary key of the dim_historical_user_preferences table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EMAIL_NOTIFICATIONS
+        description: Contain TRUE or FALSE for email notifications opt-in. 
+        data_tests:
+          - not_null
+
+
+  - name: dim_device_types
+    description: Contains cleaned dim_device_types information and settings.
+    columns:
+      - name: DEVICE_KEY
+        description: Primary key of the dim_device_types table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: DEVICE_TYPE
+        description: Device types. 
+        data_tests:
+          - not_null
+
+  - name: dim_event_type
+    description: Contains cleaned dim_event_type information and settings.
+    columns:
+      - name: EVENT_TYPE_KEY
+        description: Primary key of the dim_event_type table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EVENT_TYPE
+        description: Event types. 
+        data_tests:
+          - not_null
+
+  - name: dim_page_name
+    description: Contains cleaned dim_page_name information and settings.
+    columns:
+      - name: PAGE_NAME_KEY
+        description: Primary key of the dim_page_name table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: PAGE_NAME
+        description: Page names. 
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: Contains cleaned dim_date information and settings.
+    columns:
+      - name: date_key
+        description: Primary key of the dim_date table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: Dates. 
+        data_tests:
+          - not_null
+
+
+  - name: fact_historical_user_sessions
+    description: Contains session records generated for users.
+    columns:
+      - name: SESSION_ID
+        description: Primary key of the fact_historical_user_sessions table.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: USER_ID
+        description: Foreign key of the fact_historical_user_sessions table.
+        data_tests:
+          - not_null
+
+  - name: fact_historical_user_activity
+    description: Contains session records generated for users.
+    columns:
+      - name: ACTIVITY_ID
+        description: Primary key of the fact_historical_user_activity table.
+        data_tests:
+          - unique
+          - not_null
+
+
