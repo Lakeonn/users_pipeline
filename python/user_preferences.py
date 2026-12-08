@@ -35,9 +35,12 @@ conn = connect(
 try:
     with conn.cursor() as cur:
         cur.execute("CREATE STAGE IF NOT EXISTS raw_stage")
-        cur.execute(
-            f"GET @RAW_STAGE/preferences/user_preferences.csv.gz file://{output_dir.resolve().as_posix()}/"
-        )
+        try:
+            cur.execute(
+                f"GET @RAW_STAGE/preferences/user_preferences.csv.gz file://{output_dir.resolve().as_posix()}/"
+            )
+        except Exception:
+            print("No existing user_preferences.csv.gz found in stage; running initial seed.")
 finally:
     conn.close()
 
