@@ -9,7 +9,8 @@ USE SCHEMA BRONZE;
 CREATE STAGE IF NOT EXISTS raw_stage;
 
 -- Was run in Snowflake CLI. 
-PUT file://C:/Users/letov/Projects/datasets/users/sessions/*.csv
+PUT file://../datasets/users/sessions/*.csv
 @RAW_STAGE/sessions
-AUTO_COMPRESS=TRUE;
+AUTO_COMPRESS=TRUE
+OVERWRITE = TRUE;
 
