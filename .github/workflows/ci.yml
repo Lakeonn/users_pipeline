@@ -67,3 +67,13 @@ jobs:
       - name: Build Project
         run: |
           dbt build --target dev --profiles-dir .
+
+      - name: Notify Discord on CI Failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d "{\"content\": \"⚠️ **CI Validation Failed (DEV)!**\nRepo: ${{ github.repository }}\nPR / Branch: ${{ github.head_ref || github.ref_name }}\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+               "$DISCORD_WEBHOOK_URL"
