@@ -1,8 +1,8 @@
 {{
     config(
         materialized='incremental',
-        unique_key='SESSION_ID',
-        incremental_strategy='merge', 
+        unique_key='LOAD_DATE',
+        incremental_strategy='delete+insert', 
         on_schema_change='sync_all_columns'
     )
 }}
@@ -14,11 +14,11 @@ SELECT
     TRY_CAST(SESSION_END AS DATETIME) AS SESSION_END,
     DEVICE_TYPE, 
     TRY_CAST(LOAD_DATE AS DATE) AS LOAD_DATE
-from {{ source('bronze', 'USER_SESSIONS') }}
+FROM {{ source('bronze', 'USER_SESSIONS') }}
 
 {% if is_incremental() %}
-where LOAD_DATE >= (
-    select dateadd(day, -7, max(LOAD_DATE))
-    from {{ this }}
+WHERE TRY_CAST(LOAD_DATE AS DATE) >= (
+    SELECT DATEADD(day, -7, MAX(LOAD_DATE))
+    FROM {{ this }}
 )
 {% endif %}
