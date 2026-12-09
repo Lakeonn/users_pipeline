@@ -1,0 +1,7 @@
+SELECT
+    SESSION_ID,
+    SESSION_START,
+    SESSION_END
+FROM {{ ref('silver_historical_user_session_data') }}
+WHERE SESSION_END < SESSION_START
+   OR DATEDIFF('minute', SESSION_START, SESSION_END) > 120
