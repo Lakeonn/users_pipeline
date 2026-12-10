@@ -4,6 +4,9 @@ A production-style data engineering project that ingests user activity data, loa
 
 The primary objective of this project was to build a complete analytics platform using modern data engineering practices rather than focusing solely on individual tools. Every component was selected to mimic patterns commonly used in production environments.
 
+## Live Documentation
+https://lakeonn.github.io/users_pipeline/
+
 ## Architecture
 
 Source data is generated using Python and loaded into Snowflake, where it is organized using a Medallion Architecture consisting of Bronze, Silver, and Gold layers. Data transformations, testing, documentation, and deployment are managed through dbt and GitHub Actions. Business users consume curated datasets through Power BI dashboards.
